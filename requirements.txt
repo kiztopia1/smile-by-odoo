@@ -1,0 +1,13 @@
+# Odoo 17 runtime (cloned in ./odoo). psycopg2 source build needs pg_config; we use the binary wheel.
+#
+#   python3 -m venv venv
+#   source venv/bin/activate
+#   pip install -r requirements-odoo-nopg.txt psycopg2-binary==2.9.10
+#
+# Or regenerate the filtered file after updating Odoo:
+#   grep -v '^psycopg2' odoo/requirements.txt > requirements-odoo-nopg.txt
+#
+-r requirements-odoo-nopg.txt
+psycopg2-binary==2.9.10
+# Odoo 17 still imports pkg_resources; setuptools 81+ may omit it—keep <70.
+setuptools>=69,<70
