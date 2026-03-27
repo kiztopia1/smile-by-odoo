@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_dental_root" name="Dental" sequence="25" groups="dental_clinic.group_dental_user"/>
+    <menuitem id="menu_dental_dashboard" name="Overview" parent="menu_dental_root" action="action_dental_appointment_dashboard" sequence="5"/>
+    <menuitem id="menu_dental_appointment" name="Appointments" parent="menu_dental_root" action="action_dental_appointment" sequence="10"/>
+    <menuitem id="menu_dental_treatment_plan" name="Treatment plans" parent="menu_dental_root" action="action_dental_treatment_plan" sequence="20"/>
+    <menuitem id="menu_dental_config" name="Configuration" parent="menu_dental_root" sequence="90" groups="dental_clinic.group_dental_manager"/>
+    <menuitem id="menu_dental_procedure" name="Procedures" parent="menu_dental_config" action="action_dental_procedure" sequence="10"/>
+    <menuitem id="menu_dental_operatory" name="Operatories" parent="menu_dental_config" action="action_dental_operatory" sequence="20"/>
+</odoo>

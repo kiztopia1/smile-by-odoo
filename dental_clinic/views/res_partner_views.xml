@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_dental" model="ir.ui.view">
+        <field name="name">res.partner.form.dental</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Dental" name="dental">
+                    <group>
+                        <field name="is_dental_patient"/>
+                    </group>
+                    <group invisible="not is_dental_patient">
+                        <group string="Demographics">
+                            <field name="dental_date_of_birth"/>
+                            <field name="dental_insurance_ref"/>
+                        </group>
+                        <group string="Safety">
+                            <field name="dental_allergies" placeholder="Allergies, anticoagulants, etc."/>
+                            <field name="dental_emergency_contact"/>
+                        </group>
+                        <group string="Consent">
+                            <field name="dental_consent_signed"/>
+                            <field name="dental_consent_date" invisible="not dental_consent_signed"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

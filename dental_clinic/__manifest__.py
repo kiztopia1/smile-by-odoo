@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Dental Clinic',
+    'version': '17.0.1.0.0',
+    'category': 'Services/Healthcare',
+    'summary': 'Patients, scheduling, treatment plans, and sales integration for dental practices',
+    'depends': [
+        'contacts',
+        'calendar',
+        'mail',
+        'hr',
+        'sale',
+        'account',
+        'stock',
+        'purchase',
+    ],
+    'data': [
+        'security/dental_security.xml',
+        'security/ir.model.access.csv',
+        'data/dental_user_groups_data.xml',
+        'data/ir_sequence_data.xml',
+        'data/dental_tooth_load.xml',
+        'data/dental_stock_category_data.xml',
+        'views/res_partner_views.xml',
+        'views/dental_procedure_views.xml',
+        'views/dental_operatory_views.xml',
+        'views/dental_appointment_views.xml',
+        'views/dental_treatment_plan_views.xml',
+        'wizards/treatment_plan_sale_wizard_views.xml',
+        'views/dental_menus.xml',
+    ],
+    'demo': [
+        'demo/demo.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

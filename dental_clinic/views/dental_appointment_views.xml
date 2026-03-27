@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dental_appointment_tree" model="ir.ui.view">
+        <field name="name">dental.appointment.tree</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <tree string="Appointments">
+                <field name="name"/>
+                <field name="start"/>
+                <field name="stop"/>
+                <field name="patient_id"/>
+                <field name="dentist_id"/>
+                <field name="operatory_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'confirmed'" decoration-warning="state == 'draft'" decoration-danger="state in ('no_show', 'cancelled')"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dental_appointment_form" model="ir.ui.view">
+        <field name="name">dental.appointment.form</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <form string="Appointment">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_done" type="object" string="Mark done" invisible="state not in ('draft', 'confirmed')"/>
+                    <button name="action_no_show" type="object" string="No-show" invisible="state not in ('draft', 'confirmed')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done', 'cancelled', 'no_show')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="patient_id" context="{'default_is_dental_patient': True, 'default_customer_rank': 1}"/>
+                            <field name="dentist_id"/>
+                            <field name="operatory_id"/>
+                        </group>
+                        <group>
+                            <field name="start"/>
+                            <field name="stop"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dental_appointment_calendar" model="ir.ui.view">
+        <field name="name">dental.appointment.calendar</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <calendar string="Dental appointments" date_start="start" date_stop="stop" color="operatory_id" mode="week" quick_create="0">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="operatory_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_dental_appointment_graph" model="ir.ui.view">
+        <field name="name">dental.appointment.graph</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <graph string="Appointments" type="bar">
+                <field name="operatory_id"/>
+                <field name="state"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_dental_appointment_pivot" model="ir.ui.view">
+        <field name="name">dental.appointment.pivot</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <pivot string="Appointments">
+                <field name="operatory_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_dental_appointment_search" model="ir.ui.view">
+        <field name="name">dental.appointment.search</field>
+        <field name="model">dental.appointment</field>
+        <field name="arch" type="xml">
+            <search string="Appointments">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="dentist_id"/>
+                <field name="operatory_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Date" name="filter_start" date="start"/>
+                <group expand="0" string="Group By">
+                    <filter string="Operatory" name="group_operatory" context="{'group_by': 'operatory_id'}"/>
+                    <filter string="Dentist" name="group_dentist" context="{'group_by': 'dentist_id'}"/>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dental_appointment" model="ir.actions.act_window">
+        <field name="name">Appointments</field>
+        <field name="res_model">dental.appointment</field>
+        <field name="view_mode">calendar,tree,form</field>
+        <field name="context">{'search_default_filter_start': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Book a dental appointment</p>
+            <p>Appointments appear on the shared Calendar when confirmed.</p>
+        </field>
+    </record>
+
+    <record id="action_dental_appointment_dashboard" model="ir.actions.act_window">
+        <field name="name">Appointment overview</field>
+        <field name="res_model">dental.appointment</field>
+        <field name="view_mode">graph,pivot,tree</field>
+        <field name="search_view_id" ref="view_dental_appointment_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dental_treatment_plan_tree" model="ir.ui.view">
+        <field name="name">dental.treatment.plan.tree</field>
+        <field name="model">dental.treatment.plan</field>
+        <field name="arch" type="xml">
+            <tree string="Treatment plans">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="dentist_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'active'" decoration-muted="state == 'draft'"/>
+                <field name="sale_order_id" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dental_treatment_plan_form" model="ir.ui.view">
+        <field name="name">dental.treatment.plan.form</field>
+        <field name="model">dental.treatment.plan</field>
+        <field name="arch" type="xml">
+            <form string="Treatment plan">
+                <header>
+                    <button name="action_open_sale_wizard" type="object" string="Create quotation" class="btn-primary" invisible="sale_order_id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_order" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="not sale_order_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Sales order</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" context="{'default_is_dental_patient': True, 'default_customer_rank': 1}"/>
+                            <field name="dentist_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="sale_order_id" invisible="not sale_order_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="lines">
+                            <field name="line_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="tooth_id" optional="show"/>
+                                    <field name="tooth_fdi" optional="show"/>
+                                    <field name="procedure_id"/>
+                                    <field name="quantity"/>
+                                    <field name="product_id" optional="hide"/>
+                                    <field name="state"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dental_treatment_plan_search" model="ir.ui.view">
+        <field name="name">dental.treatment.plan.search</field>
+        <field name="model">dental.treatment.plan</field>
+        <field name="arch" type="xml">
+            <search string="Treatment plans">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="dentist_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Active" name="active" domain="[('state', '=', 'active')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Patient" name="group_patient" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Dentist" name="group_dentist" context="{'group_by': 'dentist_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dental_treatment_plan" model="ir.actions.act_window">
+        <field name="name">Treatment plans</field>
+        <field name="res_model">dental.treatment.plan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a treatment plan</p>
+            <p>Add procedures per tooth (FDI), then generate a sales quotation.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_category_dental_root" model="product.category">
+        <field name="name">Dental supplies</field>
+    </record>
+    <record id="product_category_dental_disposables" model="product.category">
+        <field name="name">Disposables</field>
+        <field name="parent_id" ref="product_category_dental_root"/>
+    </record>
+    <record id="product_category_dental_instruments" model="product.category">
+        <field name="name">Instruments &amp; small equipment</field>
+        <field name="parent_id" ref="product_category_dental_root"/>
+    </record>
+    <record id="product_category_dental_lab" model="product.category">
+        <field name="name">Lab / prosthetics</field>
+        <field name="parent_id" ref="product_category_dental_root"/>
+    </record>
+</odoo>

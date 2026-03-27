@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dental_treatment_plan_sale_wizard_form" model="ir.ui.view">
+        <field name="name">dental.treatment.plan.sale.wizard.form</field>
+        <field name="model">dental.treatment.plan.sale.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create quotation">
+                <group>
+                    <field name="plan_id" readonly="1"/>
+                    <field name="include_planned"/>
+                    <field name="include_done"/>
+                </group>
+                <footer>
+                    <button name="action_create_quotation" string="Create quotation" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

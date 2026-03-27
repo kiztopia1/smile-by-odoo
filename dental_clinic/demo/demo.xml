@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_employee_dentist_demo" model="hr.employee">
+        <field name="name">Dr. Dana Demo</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="product_dental_exam" model="product.product">
+        <field name="name">Adult dental exam</field>
+        <field name="detailed_type">service</field>
+        <field name="list_price">120.0</field>
+        <field name="categ_id" ref="product.product_category_all"/>
+    </record>
+
+    <record id="product_dental_composite" model="product.product">
+        <field name="name">Composite filling (per surface)</field>
+        <field name="detailed_type">service</field>
+        <field name="list_price">85.0</field>
+        <field name="categ_id" ref="product.product_category_all"/>
+    </record>
+
+    <record id="product_nitrile_gloves_box" model="product.product">
+        <field name="name">Nitrile gloves (box)</field>
+        <field name="detailed_type">product</field>
+        <field name="list_price">42.0</field>
+        <field name="standard_price">18.0</field>
+        <field name="categ_id" ref="dental_clinic.product_category_dental_disposables"/>
+    </record>
+
+    <record id="dental_procedure_exam" model="dental.procedure">
+        <field name="name">Adult exam</field>
+        <field name="code">EXAM</field>
+        <field name="duration_minutes">45</field>
+        <field name="product_id" ref="product_dental_exam"/>
+    </record>
+
+    <record id="dental_procedure_composite" model="dental.procedure">
+        <field name="name">Composite filling</field>
+        <field name="code">COMP</field>
+        <field name="duration_minutes">60</field>
+        <field name="product_id" ref="product_dental_composite"/>
+    </record>
+
+    <record id="dental_operatory_chair1" model="dental.operatory">
+        <field name="name">Chair 1</field>
+        <field name="sequence">10</field>
+        <field name="color">1</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="dental_operatory_chair2" model="dental.operatory">
+        <field name="name">Chair 2</field>
+        <field name="sequence">20</field>
+        <field name="color">2</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="partner_patient_alex" model="res.partner">
+        <field name="name">Alex Patient</field>
+        <field name="is_dental_patient">True</field>
+        <field name="customer_rank">1</field>
+        <field name="email">alex.patient@example.com</field>
+        <field name="dental_date_of_birth">1992-05-14</field>
+        <field name="dental_consent_signed">True</field>
+        <field name="dental_consent_date">2025-01-10</field>
+    </record>
+
+    <record id="partner_patient_jordan" model="res.partner">
+        <field name="name">Jordan Patient</field>
+        <field name="is_dental_patient">True</field>
+        <field name="customer_rank">1</field>
+        <field name="email">jordan.patient@example.com</field>
+        <field name="dental_allergies">Penicillin</field>
+    </record>
+
+    <record id="dental_appointment_demo_1" model="dental.appointment">
+        <field name="patient_id" ref="partner_patient_alex"/>
+        <field name="dentist_id" ref="hr_employee_dentist_demo"/>
+        <field name="operatory_id" ref="dental_operatory_chair1"/>
+        <field name="start" eval="DateTime.now() + relativedelta(days=1, hour=9, minute=0, second=0)"/>
+        <field name="stop" eval="DateTime.now() + relativedelta(days=1, hour=9, minute=45, second=0)"/>
+        <field name="state">confirmed</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="dental_appointment_demo_2" model="dental.appointment">
+        <field name="patient_id" ref="partner_patient_jordan"/>
+        <field name="dentist_id" ref="hr_employee_dentist_demo"/>
+        <field name="operatory_id" ref="dental_operatory_chair2"/>
+        <field name="start" eval="DateTime.now() + relativedelta(days=1, hour=14, minute=0, second=0)"/>
+        <field name="stop" eval="DateTime.now() + relativedelta(days=1, hour=15, minute=0, second=0)"/>
+        <field name="state">draft</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="dental_treatment_plan_demo" model="dental.treatment.plan">
+        <field name="partner_id" ref="partner_patient_alex"/>
+        <field name="dentist_id" ref="hr_employee_dentist_demo"/>
+        <field name="state">active</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="dental_treatment_line_demo_1" model="dental.treatment.line">
+        <field name="plan_id" ref="dental_treatment_plan_demo"/>
+        <field name="tooth_fdi">36</field>
+        <field name="procedure_id" ref="dental_procedure_composite"/>
+        <field name="quantity">1</field>
+        <field name="state">planned</field>
+    </record>
+
+    <record id="dental_treatment_line_demo_2" model="dental.treatment.line">
+        <field name="plan_id" ref="dental_treatment_plan_demo"/>
+        <field name="procedure_id" ref="dental_procedure_exam"/>
+        <field name="quantity">1</field>
+        <field name="state">planned</field>
+    </record>
+</odoo>
